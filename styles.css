@@ -1,0 +1,370 @@
+/* End Tyler Simulator - quick and dirty stylesheet. Plain colors, plain boxes, default buttons. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body { touch-action: none; -webkit-user-select: none; user-select: none; }
+
+button { font-size: 16px; padding: 6px 12px; margin: 4px; cursor: pointer; }
+
+#app { position: fixed; inset: 0; overflow: hidden; }
+
+#view {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #000;
+}
+
+/* ---------- HUD ---------- */
+
+#hud {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: bold;
+  color: #fff;
+}
+body[data-state="playing"] #hud,
+body[data-state="paused"] #hud { display: block; }
+body[data-state="playing"] { cursor: none; }
+
+.hud-top {
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  font-size: 18px;
+}
+.hud-top span + span { margin-left: 18px; }
+
+#boss-bar {
+  display: none;
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  top: 36px;
+  text-align: center;
+}
+#boss-bar.show { display: block; }
+.boss-name { font-size: 16px; color: #ff6666; }
+.boss-track {
+  height: 14px;
+  margin-top: 2px;
+  border: 1px solid #fff;
+  background: #300;
+}
+#boss-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #f00;
+  transform-origin: left center;
+}
+
+.hud-vitals, .hud-ammo {
+  position: absolute;
+  bottom: 12px;
+  font-size: 22px;
+}
+.hud-vitals { left: 12px; }
+.hud-ammo { right: 12px; text-align: right; }
+.hud-meter {
+  width: 140px;
+  height: 10px;
+  margin-top: 3px;
+  border: 1px solid #fff;
+  background: #222;
+  overflow: hidden;
+}
+.hud-meter i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #0f0;
+  transform-origin: left center;
+}
+.hud-ammo .hud-meter i { background: #ff0; }
+.hud-vitals.low #hud-health { color: #f44; }
+.hud-vitals.low .hud-meter i { background: #f44; }
+.hud-ammo.low #hud-clip { color: #f44; }
+.hud-ammo.empty #hud-clip,
+.hud-ammo.empty #hud-reserve { color: #f44; }
+
+/* ---------- crosshair / markers ---------- */
+
+#crosshair {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font: 24px/24px "Courier New", Courier, monospace;
+  color: #fff;
+  pointer-events: none;
+}
+body[data-state="playing"] #crosshair { display: block; }
+#crosshair.enemy { color: #f33; }
+#crosshair.firing { color: #ff0; }
+#crosshair.reloading { color: #888; }
+
+#hitmarker {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font: bold 24px/24px Arial, sans-serif;
+  color: #fff;
+  pointer-events: none;
+}
+#hitmarker.show { display: block; }
+#hitmarker.kill { color: #f33; }
+
+#lock-hint {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  background: #000;
+  color: #fff;
+  font-size: 14px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#lock-hint.show { display: block; }
+
+#toast {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  background: #000;
+  border: 1px solid #fff;
+  color: #fff;
+  font: bold 18px "Courier New", Courier, monospace;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#toast.show { display: block; }
+#toast.pink { color: #f6a; border-color: #f6a; }
+#toast.bone { color: #eee; }
+
+#wave-banner {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  transform: translate(-50%, -50%);
+  width: 560px;
+  max-width: 92%;
+  padding: 10px;
+  background: rgba(0, 0, 0, .8);
+  border: 2px solid #fff;
+  text-align: center;
+  pointer-events: none;
+}
+#wave-banner.show { display: block; }
+.banner-kicker { font-size: 14px; color: #f55; }
+.banner-title { font: bold 36px Arial, sans-serif; color: #fff; }
+.banner-sub { font-size: 14px; color: #ddd; }
+#wave-banner.boss { border-color: #f6a; }
+#wave-banner.boss .banner-title { color: #f6a; }
+
+/* ---------- touch controls (phones) ---------- */
+
+#touch-controls { display: none; }
+body.touch[data-state="playing"] #touch-controls {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+#look-zone {
+  position: absolute;
+  left: 38%;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: auto;
+}
+#move-pad {
+  position: absolute;
+  left: 22px;
+  bottom: 60px;
+  width: 124px;
+  height: 124px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .1);
+  pointer-events: auto;
+}
+#move-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .55);
+  pointer-events: none;
+}
+#touch-fire {
+  position: absolute;
+  right: 24px;
+  bottom: 92px;
+  width: 78px;
+  height: 78px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .15);
+  color: #fff;
+  font: bold 14px Arial, sans-serif;
+  text-align: center;
+  line-height: 74px;
+  pointer-events: auto;
+}
+body.touch[data-state="playing"] #crosshair { display: none; }
+
+/* ---------- screens ---------- */
+
+.screen {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  padding: 20px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #000;
+  color: #fff;
+}
+.screen.active { display: flex; }
+.screen p { margin: 6px 0 12px; font-size: 16px; }
+
+#btn-boot { font-size: 18px; padding: 8px 24px; }
+
+.loading-track {
+  width: 240px;
+  max-width: 80%;
+  height: 18px;
+  border: 1px solid #fff;
+  background: #222;
+}
+#loading-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  transform-origin: left center;
+}
+
+#screen-menu { background: #2a0d0d; }
+#screen-menu h1 {
+  margin: 0 0 6px;
+  font: bold clamp(32px, 8vw, 56px) Arial, Helvetica, sans-serif;
+  color: #fc0;
+}
+#screen-menu p { margin: 6px 0 16px; }
+#screen-menu button {
+  display: block;
+  width: 180px;
+  margin: 5px auto;
+  font-size: 18px;
+  padding: 8px 0;
+}
+#screen-menu .menu-foot {
+  margin-top: 18px;
+  font-size: 13px;
+  color: #bbb;
+}
+
+.screen.overlay {
+  z-index: 20;
+  background: rgba(0, 0, 0, .78);
+}
+.panel {
+  padding: 18px 26px;
+  background: #111;
+  border: 2px solid #fff;
+  min-width: 300px;
+  max-width: 92%;
+}
+.panel h2 {
+  margin: 0 0 10px;
+  font: bold 32px Arial, Helvetica, sans-serif;
+}
+.panel button {
+  display: block;
+  width: 200px;
+  margin: 8px auto 0;
+  padding: 6px 0;
+}
+.stats {
+  margin: 10px 0 14px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* ---------- controls modal ---------- */
+
+.modal {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, .7);
+}
+.modal.open { display: flex; }
+.modal-card {
+  width: 360px;
+  max-width: 92%;
+  padding: 16px 24px;
+  background: #111;
+  border: 2px solid #fff;
+  text-align: center;
+}
+.modal-card h3 {
+  margin: 0 0 10px;
+  font: bold 24px Arial, Helvetica, sans-serif;
+}
+.modal-card p { margin: 4px 0; font-size: 15px; }
+.modal-card button { margin-top: 12px; padding: 6px 24px; }
+
+.noscript {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #000;
+  color: #fff;
+  text-align: center;
+}

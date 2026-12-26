@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>End Tyler Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-state="boot">
+  <main id="app">
+    <canvas id="view" width="960" height="540" aria-label="End Tyler Simulator arena"></canvas>
+
+    <div id="hud" aria-hidden="true">
+      <div class="hud-top">
+        <span id="hud-wave">WAVE 01/05</span>
+        <span id="hud-kills">KILLS 00</span>
+      </div>
+
+      <div id="boss-bar">
+        <div class="boss-name">TYLER</div>
+        <div class="boss-track"><i id="boss-fill"></i></div>
+      </div>
+
+      <div class="hud-vitals">
+        <span>HP <b id="hud-health">100</b></span>
+        <div class="hud-meter"><i id="hud-health-bar"></i></div>
+      </div>
+
+      <div class="hud-ammo">
+        <span><b id="hud-clip">12</b>/<span id="hud-reserve">48</span></span>
+        <div class="hud-meter"><i id="hud-ammo-bar"></i></div>
+      </div>
+    </div>
+
+    <div id="crosshair" aria-hidden="true">+</div>
+    <div id="hitmarker" aria-hidden="true">x</div>
+    <div id="lock-hint">Click the game to aim</div>
+    <div id="toast"></div>
+
+    <div id="wave-banner">
+      <div class="banner-kicker"></div>
+      <div class="banner-title"></div>
+      <div class="banner-sub"></div>
+    </div>
+
+    <div id="touch-controls">
+      <div id="look-zone"></div>
+      <div id="move-pad"><div id="move-knob"></div></div>
+      <div id="touch-fire">FIRE</div>
+    </div>
+
+    <section id="screen-boot" class="screen active">
+      <p>SOUND ON. CLICK BELOW TO START.</p>
+      <button id="btn-boot" type="button" disabled><span id="boot-label">LOADING</span> _</button>
+    </section>
+
+    <section id="screen-loading" class="screen">
+      <p>LOADING...</p>
+      <div class="loading-track"><i id="loading-fill"></i></div>
+      <p id="loading-status">WAKING THE ARENA</p>
+    </section>
+
+    <section id="screen-menu" class="screen menu">
+      <h1>End Tyler Simulator</h1>
+      <p>Shoot Tyler. Don't die.</p>
+      <button id="btn-play" type="button">PLAY</button>
+      <button id="btn-how" type="button">CONTROLS</button>
+      <p class="menu-foot">WASD = move, mouse = aim, click = shoot, ESC = pause</p>
+    </section>
+
+    <section id="screen-pause" class="screen overlay">
+      <div class="panel">
+        <h2>PAUSED</h2>
+        <p id="pause-note"></p>
+        <button id="btn-resume" type="button">RESUME</button>
+        <button id="btn-restart" type="button">RESTART</button>
+        <button id="btn-quit" type="button">QUIT TO TITLE</button>
+      </div>
+    </section>
+
+    <section id="screen-death" class="screen overlay">
+      <div class="panel">
+        <h2>YOU DIED</h2>
+        <div id="death-stats" class="stats">
+          <div>WAVE: <b data-stat="wave">1</b></div>
+          <div>KILLS: <b data-stat="kills">0</b></div>
+          <div>TIME: <b data-stat="time">00:00</b></div>
+          <div>ACCURACY: <b data-stat="accuracy">0%</b></div>
+        </div>
+        <button id="btn-retry" type="button">TRY AGAIN</button>
+        <button id="btn-title-death" type="button">TITLE</button>
+      </div>
+    </section>
+
+    <section id="screen-victory" class="screen overlay">
+      <div class="panel">
+        <h2>TYLER IS ENDED</h2>
+        <div id="victory-stats" class="stats">
+          <div>KILLS: <b data-stat="kills">0</b></div>
+          <div>TIME: <b data-stat="time">00:00</b></div>
+          <div>ACCURACY: <b data-stat="accuracy">0%</b></div>
+          <div>DAMAGE TAKEN: <b data-stat="damage">0</b></div>
+        </div>
+        <button id="btn-again" type="button">PLAY AGAIN</button>
+        <button id="btn-title-win" type="button">TITLE</button>
+      </div>
+    </section>
+
+    <div id="controls-modal" class="modal">
+      <div class="modal-card">
+        <h3>CONTROLS</h3>
+        <p>WASD or arrow keys: move</p>
+        <p>Mouse: look / turn</p>
+        <p>Left click or Space: shoot</p>
+        <p>Q / E: turn left / right</p>
+        <p>P or ESC: pause</p>
+        <p>Phone: left pad moves, drag right side to look, FIRE shoots.</p>
+        <button id="btn-close-controls" type="button">OK</button>
+      </div>
+    </div>
+
+    <section id="screen-fatal" class="screen overlay">
+      <div class="panel">
+        <h2>CAN'T START</h2>
+        <p id="fatal-message">The game assets failed to load.</p>
+      </div>
+    </section>
+  </main>
+
+  <noscript>
+    <div class="noscript">End Tyler Simulator needs JavaScript enabled.</div>
+  </noscript>
+
+  <script src="textures.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
